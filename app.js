@@ -14,9 +14,15 @@ let phones = ["iPhone", "Samsung", "Xiaomi", "Nokia"];
 console.log(Array.isArray(phones));
 let mobileType = prompt("შეიყვანეთ მობილურის მოდელი");
 if (phones.includes(mobileType)) {
-  document.write(
-    `<p>არსებობს ასეთი მოდელი ჩვენს ჩამონათვალში და ის არის მე-${phones.indexOf(mobileType) + 1}-ე </p>`,
-  );
+  if (phones.indexOf(mobileType) === 0) {
+    document.write(
+      `<p>არსებობს ასეთი მოდელი ჩვენს ჩამონათვალში და ის არის პირველი </p>`,
+    );
+  } else {
+    document.write(
+      `<p>არსებობს ასეთი მოდელი ჩვენს ჩამონათვალში და ის არის მე-${phones.indexOf(mobileType) + 1}-ე </p>`,
+    );
+  }
 } else {
   document.write(`<p>ასეთი მოდელი ჩვენს ჩამონათვალში არ არსებობს </p>`);
 }
